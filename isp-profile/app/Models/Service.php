@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-    //
+    protected $table = 'services';
+
+    protected $fillable = [
+        'name',
+        'description',
+    ];
+
+    public function packages()
+    {
+        return $this->hasMany(Package::class);
+    }
 }

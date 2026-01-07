@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('packages', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('service_id')->constrained()->onDelete('cascade');
+            $table->string('package_name'); // Contoh: Paket Joy 30Mbps
+            $table->integer('price');
+            $table->string('speed');
             $table->timestamps();
         });
     }

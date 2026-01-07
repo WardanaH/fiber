@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('package_id')->constrained();
+            $table->string('customer_name');
+            $table->string('customer_phone');
+            $table->text('installation_address');
+            $table->enum('status', ['pending', 'processed', 'completed'])->default('pending');
             $table->timestamps();
         });
     }

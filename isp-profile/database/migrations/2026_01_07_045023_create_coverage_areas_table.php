@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('coverage_areas', function (Blueprint $table) {
             $table->id();
+            $table->string('city');
+            $table->string('district');
+            $table->boolean('is_available')->default(true);
             $table->timestamps();
         });
     }
