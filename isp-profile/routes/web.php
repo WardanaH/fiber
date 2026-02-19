@@ -1,14 +1,9 @@
 <?php
 
-use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\Dashboard\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-// Grouping Route Admin
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [LandingPageController::class, 'adminDashboard'])->name('dashboard');
-    Route::get('/orders', [LandingPageController::class, 'adminOrders'])->name('orders');
-});
+require __DIR__ . '/tes.php';
 
-// Mengarahkan halaman utama ke Controller
-Route::get('/', [LandingPageController::class, 'index']);
-Route::post('/order', [LandingPageController::class, 'storeOrder'])->name('order.store');
+
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
